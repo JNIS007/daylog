@@ -1,4 +1,4 @@
-import 'package:daylog/core/providers/supabase_provider.dart';
+import 'package:daylog/features/auth/presentation/providers/auth_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -7,15 +7,23 @@ class HomePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final test = ref.watch(supabaseClientProvider);
-    debugPrint('Dbconnected: ${test.auth.currentSession}');
+    final user = ref.watch(currentUserProvider);
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: const Text('Daylog'),
+        actions: [
+          IconButton(
+            onPressed: () {
+              ref.read(authRepositoryProvider).signOut();
+            },
+            icon: const Icon(Icons.logout),
+          ),
+        ],
       ),
-      body: const Center(child: Text('Welcome to Daylog')),
+      body: Center(
+        child: Text('Signed in as ${user?.email ?? 'unknown'}'),
+      ),
     );
   }
 }

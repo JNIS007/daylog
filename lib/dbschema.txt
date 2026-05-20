@@ -1,0 +1,44 @@
+profiles
+- id uuid primary key references auth.users(id)
+- username text
+- display_name text
+- avatar_url text
+- created_at timestamptz
+
+groups
+- id uuid primary key
+- name text
+- description text
+- invite_code text unique
+- created_by uuid references profiles(id)
+- created_at timestamptz
+
+group_members
+- group_id uuid references groups(id)
+- user_id uuid references profiles(id)
+- role text -- owner, member
+- joined_at timestamptz
+- primary key (group_id, user_id)
+
+posts
+- id uuid primary key
+- group_id uuid references groups(id)
+- author_id uuid references profiles(id)
+- caption text
+- photo_url text
+- created_at timestamptz
+
+post_reactions
+- post_id uuid references posts(id)
+- user_id uuid references profiles(id)
+- reaction text
+- created_at timestamptz
+- primary key (post_id, user_id)
+
+comments
+- id uuid primary key
+- post_id uuid references posts(id)
+- author_id uuid references profiles(id)
+- parent_comment_id uuid references comments(id) nullable
+- body text
+- created_at timestamptz
